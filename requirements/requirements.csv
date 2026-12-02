@@ -1,0 +1,41 @@
+req_id,risk_class,description
+DSFT-001,C,"The software shall enforce a maximum cumulative radiation dose limit of 3.0 mGy per imaging session for adult patients in accordance with IEC 60601-1-3, and a reduced limit for paediatric patients."
+DSFT-002,C,The software shall clamp single-exposure time and engage a hardware radiation interlock relay if any exposure command exceeds the configured time threshold by more than 10 ms.
+DSFT-003,C,The software shall raise a DAP_DRL_EXCEEDED alert and display an error notification when the dose-area product exceeds the diagnostic reference level.
+DSFT-004,C,"The software shall abort exposure and enter an ABORTED state, logging a CRITICAL audit event, when an unsafe geometry configuration is detected."
+DSFT-005,C,The software shall enforce a minimum paediatric inter-exposure interval of 60 seconds and raise an InterExposureViolationError on any earlier repeat exposure.
+DSFT-006,B,The software shall verify pixel spacing calibration accuracy to within plus or minus 0.05 mm of the phantom reference value before saving an image.
+DSFT-007,B,The software shall ensure all DICOM Type 1 attributes defined in PS3.3 are present and non-empty in every exported study.
+DSFT-008,B,The software shall clamp contrast-enhanced output pixel values to the range 0 to 4095 inclusive.
+DSFT-009,B,The software shall achieve a signal-to-noise ratio of at least 20 dB measured on the CDMAM phantom after noise reduction.
+DSFT-010,B,The software shall normalise image brightness so that the mean pixel intensity falls within the window 120 to 135.
+DSFT-011,B,The software shall flag any image region whose intensity exceeds the mean plus three standard deviations as a potential artifact.
+DSFT-012,B,The software shall measure inter-point distances to an accuracy of plus or minus 0.5 mm using the calibrated measurement tool.
+DSFT-013,B,The software shall achieve a histogram equalisation flatness coefficient of at least 0.85 after processing.
+DSFT-014,B,The software shall accept valid intraoral SOP Class UIDs and reject unknown UIDs with a DicomUIDError.
+DSFT-015,B,The software shall export images in DICOM Part 10 compliant format with a valid file meta information header and Transfer Syntax UID.
+DSFT-016,A,The software shall record LOGIN and LOGOUT events for every operator session in the audit log.
+DSFT-017,A,The software shall expire an operator session after a configurable idle timeout period.
+DSFT-018,A,The software shall display an error notification to the operator within 500 ms of an error condition arising.
+DSFT-019,A,"The software shall validate that patient identifiers contain only alphanumeric characters and hyphens, rejecting special characters."
+DSFT-020,A,The software shall accept study dates only in ISO 8601 format and reject dd/mm/yyyy input.
+DSFT-021,A,The software shall limit series description text to a maximum length consistent with the DICOM long string value representation.
+DSFT-022,A,The software shall populate the image orientation DICOM tag and include it in every exported study.
+DSFT-023,A,The software shall clamp the user zoom factor to the range 0.10 to 10.00.
+DSFT-024,A,The software shall persist user annotations across sessions and include them in exported studies.
+DSFT-025,A,The software shall support image export to 8-bit greyscale PNG format.
+DSFT-026,A,The software shall display application version and build information in the About dialogue.
+DSFT-027,A,The software shall support loadable language packs for the user interface.
+DSFT-028,A,The software shall enforce a minimum supported screen resolution at startup.
+DSFT-029,A,The software shall format print output to a standardised page layout.
+DSFT-030,A,The software shall retain backups for a minimum of 90 days.
+DSFT-031,A,The software shall raise an alert if an SMTP backup notification fails to send.
+DSFT-032,A,The software shall allow operators to configure keyboard shortcuts.
+DSFT-033,A,The software shall log all configuration changes with a timestamp and operator identifier.
+DSFT-034,A,The software shall provide configurable measurement presets.
+DSFT-035,A,The software shall display progress indicators for long-running operations such as measurement and export.
+DSFT-036,A,The software shall provide context-sensitive help accessible via the F1 key.
+DSFT-037,A,The software shall support study export to PDF format.
+DSFT-038,A,The software shall enforce role-based access control for administrative functions.
+DSFT-039,A,The software shall record both session timeout and audit log events for compliance review.
+DSFT-040,A,The software shall complete application startup within a defined maximum startup time.

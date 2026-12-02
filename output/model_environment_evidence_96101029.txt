@@ -1,0 +1,28 @@
+REPRODUCIBILITY EVIDENCE — RUN 96101029
+
+=== Python ===
+Python 3.12.3
+
+=== OpenAI Python package ===
+2.44.0
+
+=== Ollama version ===
+ollama version is 0.24.0
+
+=== Ollama models ===
+NAME              ID              SIZE      MODIFIED    
+mistral:latest    6577803aa9a0    4.4 GB    4 weeks ago    
+
+=== Model and parameter references ===
+run_pipeline_v2.py:101:_sbert_model = None
+run_pipeline_v2.py:105:        _sbert_model = SentenceTransformer("all-MiniLM-L6-v2")
+run_pipeline_v2.py:147:    print("  [LLM] Pass 1: Mistral 7B local filtering...")
+run_pipeline_v2.py:165:    print("  [LLM] Pass 2: GPT-4o validation on shortlist...")
+llm/llm_client.py:1:"""llm/llm_client.py — Ollama (pass 1) and GPT-4o (pass 2) callers."""
+llm/llm_client.py:15:def ask_ollama_pass1(prompt: str, model: str = "mistral") -> int:
+llm/llm_client.py:16:    """Local Mistral inference. Returns an integer score 1-5."""
+llm/llm_client.py:33:    """Cloud GPT-4o inference. Returns structured verdict dict."""
+llm/llm_client.py:38:            model="gpt-4o-2024-08-06",
+llm/llm_client.py:40:            temperature=0,
+llm/llm_client.py:41:            max_tokens=300,
+llm/llm_client.py:45:        print(f"  [gpt-4o] error: {e}")

@@ -1,0 +1,9 @@
+Ground-truth correction log — 2026-07-03 01:14:28
+Rule: a labelled true link is kept only if the test exercises behaviour the
+requirement describes; lexical overlap alone is insufficient. Same rule applied
+to all labelled positives. Two pairs failed the rule and are set to label_pos=0.
+
+output/splits/test_pairs.csv: DSFT-035 <-> test_measurement_tool_distance_accuracy  label_pos 1 -> 0  (1 row)
+output/splits/test_pairs.csv: DSFT-003 <-> test_error_notification_display  label_pos 1 -> 0  (1 row)
+
+Total labels corrected: 2

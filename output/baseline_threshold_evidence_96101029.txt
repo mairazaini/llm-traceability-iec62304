@@ -1,0 +1,137 @@
+Final run: 96101029
+
+Locked threshold file:
+baseline,threshold
+tfidf,0.0722140005817489
+bm25,6.343487732853115
+sbert,0.5353916173604265
+
+Threshold selection procedure:
+def tune_threshold_on_dev(
+    dev_scores: np.ndarray,
+    dev_labels: np.ndarray,
+    candidate_thresholds: np.ndarray | None = None,
+    objective: str = "f1",
+) -> dict:
+    """
+    Sweep candidate thresholds and return the one that maximises `objective`
+    on the dev set. Default objective is F1.
+
+    `dev_scores` is the continuous classifier score for each pair.
+    `dev_labels` is the ground-truth binary label for each pair.
+
+    The candidate grid is constructed by taking 200 evenly-spaced values
+    across the observed score range, intersected with the unique scores
+    where the optimum can change (Davis & Goadrich 2006).
+    """
+    if candidate_thresholds is None:
+        s_min, s_max = float(dev_scores.min()), float(dev_scores.max())
+        candidate_thresholds = np.linspace(s_min, s_max, 200)
+
+    best = {"threshold": candidate_thresholds[0], "score": -1.0}
+    sweep = []
+    for t in candidate_thresholds:
+        preds = (dev_scores >= t).astype(int)
+        score = f1_score(dev_labels, preds, zero_division=0) if objective == "f1" else np.nan
+        sweep.append({"threshold": float(t), objective: float(score)})
+        if score > best["score"]:
+            best = {"threshold": float(t), "score": float(score)}
+
+    return {
+        "best_threshold": best["threshold"],
+        "best_dev_f1":   best["score"],
+        "sweep":          sweep,
+        "objective":      objective,
+        "n_candidates":   len(candidate_thresholds),
+    }
+
+
+def tune_all_baselines(
+    requirements_df: pd.DataFrame,
+    tests: list[dict],
+    dev_pairs: pd.DataFrame,
+    score_functions: dict[str, callable],
+    out_csv: str = "output/splits/locked_thresholds.csv",
+) -> dict:
+    """
+    Tune thresholds for all baselines on the dev split, lock results to disk.
+
+    `score_functions` is a dict mapping baseline name → function that takes
+    (requirements_df, tests) and returns dict[(req_id, test_name)] → score.
+
+    The locked_thresholds.csv file is committed to version control. Once
+    written, it must not be modified for the final reporting.
+    """
+    locked = {}
+    for name, score_fn in score_functions.items():
+        all_scores = score_fn(requirements_df, tests)
+
+        dev_scores = np.array([
+            all_scores.get((row["req_id"], row["test_name"]), 0.0)
+            for _, row in dev_pairs.iterrows()
+        ])
+        dev_labels = dev_pairs["label_pos"].to_numpy(dtype=int)
+
+        result = tune_threshold_on_dev(dev_scores, dev_labels)
+        locked[name] = result["best_threshold"]
+        print(f"  [{name}] locked threshold = {result['best_threshold']:.4f}  "
+              f"dev F1 = {result['best_dev_f1']:.3f}")
+
+    # Persist to disk — the contract for test-split evaluation
+    Path(out_csv).parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame([
+        {"baseline": k, "threshold": v} for k, v in locked.items()
+    ]).to_csv(out_csv, index=False)
+
+    print(f"\n[threshold_tuner] Thresholds locked to {out_csv}")
+    return locked
+
+
+def load_locked_thresholds(path: str = "output/splits/locked_thresholds.csv") -> dict:
+    """Load thresholds from disk for test-split evaluation."""
+    df = pd.read_csv(path)
+    return dict(zip(df["baseline"], df["threshold"]))
+
+Threshold application in final pipeline:
+    reqs_df = pd.read_csv("requirements/requirements.csv")
+    tests = parse_test_file("codebase/test_xray_safety.py")
+    ground_truth = load_ground_truth("requirements/ground_truth.csv")
+
+    if not Path("output/splits/dev_pairs.csv").exists():
+        print("\n=== Building stratified split ===")
+        build_split()
+
+    dev_pairs, test_pairs = load_split()
+
+    # ── Step 3–4: Tune baseline thresholds on DEV split ──────────────────
+    print("\n=== Tuning baseline thresholds on DEV split ===")
+    if not Path("output/splits/locked_thresholds.csv").exists():
+        tune_all_baselines(
+            requirements_df=reqs_df,
+            tests=tests,
+            dev_pairs=dev_pairs,
+            score_functions={
+                "tfidf": tfidf_score,
+                "bm25":  bm25_score_pairs,
+                "sbert": sbert_score,
+            },
+        )
+
+    locked = load_locked_thresholds()
+    print(f"\n  Locked thresholds: {locked}")
+
+    # ── Step 5: Baselines on TEST split with locked thresholds ───────────
+    print("\n=== Evaluating baselines on TEST split ===")
+    requirements_list = reqs_df.to_dict("records")
+
+    def _apply_threshold(scores, threshold):
+        return {k: bool(v >= threshold) for k, v in scores.items()}
+
+    baseline_preds = {
+        "tfidf": _apply_threshold(tfidf_score(reqs_df, tests), locked["tfidf"]),
+        "bm25":  _apply_threshold(bm25_score_pairs(reqs_df, tests), locked["bm25"]),
+        "sbert": _apply_threshold(sbert_score(reqs_df, tests), locked["sbert"]),
+    }
+
+    # Restrict to test-split pairs only
+    test_pair_set = set(zip(test_pairs["req_id"], test_pairs["test_name"]))

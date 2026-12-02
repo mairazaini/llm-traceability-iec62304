@@ -1,0 +1,11 @@
+Run: 96101029
+Source: output/confidence_data_96101029.csv
+Rows: 63
+
+                 False positive   True negative
+Class C                       3               4
+Classes A + B                 0              46
+
+Table: [[3, 4], [0, 46]]
+Odds ratio: inf
+Two-sided Fisher exact p-value: 0.0014940664

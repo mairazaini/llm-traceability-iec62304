@@ -1,0 +1,16 @@
+[reproducibility] All RNGs seeded with 20251210
+
+[v2 pipeline] Run ID = ed1798fe, seed = 20251210
+
+=== Loading data ===
+
+=== Tuning baseline thresholds on DEV split ===
+
+  Locked thresholds: {'tfidf': 0.0722140005817489, 'bm25': 6.343487732853115, 'sbert': 0.5353916173604265}
+
+=== Evaluating baselines on TEST split ===
+
+=== Running LLM pipeline 5× on TEST split ===
+
+  --- LLM run 1/1 ---
+  [LLM] Pass 1: Mistral 7B local filtering...

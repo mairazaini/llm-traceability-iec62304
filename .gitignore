@@ -1,0 +1,15 @@
+.env
+venv/
+__pycache__/
+
+*.pyc
+*.prepatch
+*.prefix2
+*.backup
+*.prereviewer
+*.precorrection
+*.pretidy
+_not_in_repo/
+output/ablation_renamed/
+ground_truth_review.txt
+.vscode/

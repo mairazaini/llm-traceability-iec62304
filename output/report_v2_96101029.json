@@ -1,0 +1,648 @@
+{
+  "run_id": "96101029",
+  "seed": 20251210,
+  "timestamp": "2026-07-03T09:44:44.911036",
+  "n_test_pairs": 300,
+  "n_test_positives": 10,
+  "locked_thresholds": {
+    "tfidf": 0.0722140005817489,
+    "bm25": 6.343487732853115,
+    "sbert": 0.5353916173604265
+  },
+  "metrics_overall": {
+    "tfidf": {
+      "precision": {
+        "point": 0.8333,
+        "lo": 0.6,
+        "hi": 1.0,
+        "std": 0.1091,
+        "n_boot": 2000
+      },
+      "recall": {
+        "point": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "std": 0.0,
+        "n_boot": 2000
+      },
+      "f1": {
+        "point": 0.9091,
+        "lo": 0.75,
+        "hi": 1.0,
+        "std": 0.0677,
+        "n_boot": 2000
+      },
+      "fpr": {
+        "point": 0.0069,
+        "lo": 0.0,
+        "hi": 0.0174,
+        "std": 0.0048,
+        "n_boot": 2000
+      }
+    },
+    "bm25": {
+      "precision": {
+        "point": 0.7143,
+        "lo": 0.4545,
+        "hi": 0.9333,
+        "std": 0.1243,
+        "n_boot": 2000
+      },
+      "recall": {
+        "point": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "std": 0.0,
+        "n_boot": 2000
+      },
+      "f1": {
+        "point": 0.8333,
+        "lo": 0.625,
+        "hi": 0.9655,
+        "std": 0.0887,
+        "n_boot": 2000
+      },
+      "fpr": {
+        "point": 0.0138,
+        "lo": 0.0034,
+        "hi": 0.0279,
+        "std": 0.0068,
+        "n_boot": 2000
+      }
+    },
+    "sbert": {
+      "precision": {
+        "point": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "std": 0.0,
+        "n_boot": 2000
+      },
+      "recall": {
+        "point": 0.9,
+        "lo": 0.6667,
+        "hi": 1.0,
+        "std": 0.101,
+        "n_boot": 2000
+      },
+      "f1": {
+        "point": 0.9474,
+        "lo": 0.8,
+        "hi": 1.0,
+        "std": 0.0599,
+        "n_boot": 2000
+      },
+      "fpr": {
+        "point": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "std": 0.0,
+        "n_boot": 2000
+      }
+    },
+    "llm_majority": {
+      "precision": {
+        "point": 0.7692,
+        "lo": 0.5,
+        "hi": 1.0,
+        "std": 0.1205,
+        "n_boot": 2000
+      },
+      "recall": {
+        "point": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "std": 0.0,
+        "n_boot": 2000
+      },
+      "f1": {
+        "point": 0.8696,
+        "lo": 0.6667,
+        "hi": 1.0,
+        "std": 0.0811,
+        "n_boot": 2000
+      },
+      "fpr": {
+        "point": 0.0103,
+        "lo": 0.0,
+        "hi": 0.024,
+        "std": 0.0059,
+        "n_boot": 2000
+      }
+    }
+  },
+  "metrics_by_run": [
+    {
+      "run": 1,
+      "precision": {
+        "point": 0.7692,
+        "lo": 0.5358,
+        "hi": 1.0,
+        "std": 0.1218,
+        "n_boot": 500
+      },
+      "recall": {
+        "point": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "std": 0.0,
+        "n_boot": 500
+      },
+      "f1": {
+        "point": 0.8696,
+        "lo": 0.6977,
+        "hi": 1.0,
+        "std": 0.0815,
+        "n_boot": 500
+      },
+      "fpr": {
+        "point": 0.0103,
+        "lo": 0.0,
+        "hi": 0.0224,
+        "std": 0.0059,
+        "n_boot": 500
+      }
+    }
+  ],
+  "metrics_by_risk_class": {
+    "A": {
+      "tfidf": {
+        "precision": {
+          "point": 0.8,
+          "lo": 0.25,
+          "hi": 1.0,
+          "std": 0.2132,
+          "n_boot": 2000
+        },
+        "recall": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "std": 0.133,
+          "n_boot": 2000
+        },
+        "f1": {
+          "point": 0.8889,
+          "lo": 0.4,
+          "hi": 1.0,
+          "std": 0.1722,
+          "n_boot": 2000
+        },
+        "fpr": {
+          "point": 0.0054,
+          "lo": 0.0,
+          "hi": 0.0167,
+          "std": 0.0055,
+          "n_boot": 2000
+        }
+      },
+      "bm25": {
+        "precision": {
+          "point": 0.8,
+          "lo": 0.2857,
+          "hi": 1.0,
+          "std": 0.2137,
+          "n_boot": 2000
+        },
+        "recall": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "std": 0.133,
+          "n_boot": 2000
+        },
+        "f1": {
+          "point": 0.8889,
+          "lo": 0.4444,
+          "hi": 1.0,
+          "std": 0.1725,
+          "n_boot": 2000
+        },
+        "fpr": {
+          "point": 0.0054,
+          "lo": 0.0,
+          "hi": 0.0165,
+          "std": 0.0053,
+          "n_boot": 2000
+        }
+      },
+      "sbert": {
+        "precision": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "std": 0.133,
+          "n_boot": 2000
+        },
+        "recall": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "std": 0.133,
+          "n_boot": 2000
+        },
+        "f1": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "std": 0.133,
+          "n_boot": 2000
+        },
+        "fpr": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "std": 0.0,
+          "n_boot": 2000
+        }
+      },
+      "llm_majority": {
+        "precision": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "std": 0.133,
+          "n_boot": 2000
+        },
+        "recall": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "std": 0.133,
+          "n_boot": 2000
+        },
+        "f1": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "std": 0.133,
+          "n_boot": 2000
+        },
+        "fpr": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "std": 0.0,
+          "n_boot": 2000
+        }
+      }
+    },
+    "B": {
+      "tfidf": {
+        "precision": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "std": 0.1255,
+          "n_boot": 2000
+        },
+        "recall": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "std": 0.1255,
+          "n_boot": 2000
+        },
+        "f1": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "std": 0.1255,
+          "n_boot": 2000
+        },
+        "fpr": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "std": 0.0,
+          "n_boot": 2000
+        }
+      },
+      "bm25": {
+        "precision": {
+          "point": 0.6667,
+          "lo": 0.25,
+          "hi": 1.0,
+          "std": 0.2091,
+          "n_boot": 2000
+        },
+        "recall": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "std": 0.1255,
+          "n_boot": 2000
+        },
+        "f1": {
+          "point": 0.8,
+          "lo": 0.4,
+          "hi": 1.0,
+          "std": 0.1748,
+          "n_boot": 2000
+        },
+        "fpr": {
+          "point": 0.0282,
+          "lo": 0.0,
+          "hi": 0.0714,
+          "std": 0.0193,
+          "n_boot": 2000
+        }
+      },
+      "sbert": {
+        "precision": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "std": 0.1255,
+          "n_boot": 2000
+        },
+        "recall": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "std": 0.1255,
+          "n_boot": 2000
+        },
+        "f1": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "std": 0.1255,
+          "n_boot": 2000
+        },
+        "fpr": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "std": 0.0,
+          "n_boot": 2000
+        }
+      },
+      "llm_majority": {
+        "precision": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "std": 0.1255,
+          "n_boot": 2000
+        },
+        "recall": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "std": 0.1255,
+          "n_boot": 2000
+        },
+        "f1": {
+          "point": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "std": 0.1255,
+          "n_boot": 2000
+        },
+        "fpr": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "std": 0.0,
+          "n_boot": 2000
+        }
+      }
+    },
+    "C": {
+      "tfidf": {
+        "precision": {
+          "point": 0.6667,
+          "lo": 0.0,
+          "hi": 1.0,
+          "std": 0.3267,
+          "n_boot": 2000
+        },
+        "recall": {
+          "point": 1.0,
+          "lo": 0.0,
+          "hi": 1.0,
+          "std": 0.3244,
+          "n_boot": 2000
+        },
+        "f1": {
+          "point": 0.8,
+          "lo": 0.0,
+          "hi": 1.0,
+          "std": 0.3118,
+          "n_boot": 2000
+        },
+        "fpr": {
+          "point": 0.0286,
+          "lo": 0.0,
+          "hi": 0.0882,
+          "std": 0.028,
+          "n_boot": 2000
+        }
+      },
+      "bm25": {
+        "precision": {
+          "point": 0.6667,
+          "lo": 0.0,
+          "hi": 1.0,
+          "std": 0.3266,
+          "n_boot": 2000
+        },
+        "recall": {
+          "point": 1.0,
+          "lo": 0.0,
+          "hi": 1.0,
+          "std": 0.3244,
+          "n_boot": 2000
+        },
+        "f1": {
+          "point": 0.8,
+          "lo": 0.0,
+          "hi": 1.0,
+          "std": 0.3122,
+          "n_boot": 2000
+        },
+        "fpr": {
+          "point": 0.0286,
+          "lo": 0.0,
+          "hi": 0.0909,
+          "std": 0.0282,
+          "n_boot": 2000
+        }
+      },
+      "sbert": {
+        "precision": {
+          "point": 1.0,
+          "lo": 0.0,
+          "hi": 1.0,
+          "std": 0.4735,
+          "n_boot": 2000
+        },
+        "recall": {
+          "point": 0.5,
+          "lo": 0.0,
+          "hi": 1.0,
+          "std": 0.3904,
+          "n_boot": 2000
+        },
+        "f1": {
+          "point": 0.6667,
+          "lo": 0.0,
+          "hi": 1.0,
+          "std": 0.4034,
+          "n_boot": 2000
+        },
+        "fpr": {
+          "point": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "std": 0.0,
+          "n_boot": 2000
+        }
+      },
+      "llm_majority": {
+        "precision": {
+          "point": 0.4,
+          "lo": 0.0,
+          "hi": 1.0,
+          "std": 0.2423,
+          "n_boot": 2000
+        },
+        "recall": {
+          "point": 1.0,
+          "lo": 0.0,
+          "hi": 1.0,
+          "std": 0.3244,
+          "n_boot": 2000
+        },
+        "f1": {
+          "point": 0.5714,
+          "lo": 0.0,
+          "hi": 1.0,
+          "std": 0.2615,
+          "n_boot": 2000
+        },
+        "fpr": {
+          "point": 0.0857,
+          "lo": 0.0,
+          "hi": 0.1944,
+          "std": 0.0467,
+          "n_boot": 2000
+        }
+      }
+    }
+  },
+  "cochrans_q": {
+    "test": "cochrans_q",
+    "k_classifiers": 4,
+    "classifiers": [
+      "tfidf",
+      "bm25",
+      "sbert",
+      "llm_majority"
+    ],
+    "statistic": 2.1429,
+    "p_value": 0.5433,
+    "df": 3,
+    "significant": "False",
+    "note": "Fail to reject H0; no pairwise differences are licensed."
+  },
+  "pairwise_mcnemar": [
+    {
+      "comparison": "LLM vs TFIDF",
+      "test": "exact_binomial",
+      "statistic": 1.0,
+      "p_value": 1.0,
+      "table": {
+        "a": 296,
+        "b": 1,
+        "c": 2,
+        "d": 1
+      },
+      "odds_ratio": 0.6,
+      "or_95_ci": [
+        0.079,
+        4.542
+      ],
+      "significant_uncorrected": false,
+      "corrected_alpha": 0.0167,
+      "significant_corrected": false
+    },
+    {
+      "comparison": "LLM vs BM25",
+      "test": "exact_binomial",
+      "statistic": 3.0,
+      "p_value": 1.0,
+      "table": {
+        "a": 293,
+        "b": 4,
+        "c": 3,
+        "d": 0
+      },
+      "odds_ratio": 1.286,
+      "or_95_ci": [
+        0.318,
+        5.198
+      ],
+      "significant_uncorrected": false,
+      "corrected_alpha": 0.0167,
+      "significant_corrected": false
+    },
+    {
+      "comparison": "LLM vs SBERT",
+      "test": "exact_binomial",
+      "statistic": 1.0,
+      "p_value": 0.625,
+      "table": {
+        "a": 296,
+        "b": 1,
+        "c": 3,
+        "d": 0
+      },
+      "odds_ratio": 0.429,
+      "or_95_ci": [
+        0.063,
+        2.902
+      ],
+      "significant_uncorrected": false,
+      "corrected_alpha": 0.0167,
+      "significant_corrected": false
+    }
+  ],
+  "h3_fisher": {
+    "test": "fisher_exact_one_sided",
+    "hypothesis": "H3: Class C FPR > Class A+B FPR",
+    "table": {
+      "C_FP": 3,
+      "C_TN": 32,
+      "NotC_FP": 0,
+      "NotC_TN": 255
+    },
+    "fpr_class_c": 0.0857,
+    "fpr_class_ab": 0.0,
+    "fpr_delta": 0.0857,
+    "odds_ratio": Infinity,
+    "or_95_ci": [
+      2.779,
+      1089.562
+    ],
+    "p_value": 0.0016,
+    "significant": true
+  },
+  "power_analysis": {
+    "n_total": 300,
+    "observed_effect_size": 0.037,
+    "achieved_power": 0.074,
+    "min_detectable_effect_at_80_power": 0.229,
+    "alpha": 0.05,
+    "interpretation": "Underpowered \u2014 interpret null results with caution"
+  },
+  "adversarial_renaming": {
+    "renamed_dataset": {
+      "requirements": "output/ablation_renamed/requirements_renamed.csv",
+      "test_source": "output/ablation_renamed/test_renamed.py",
+      "controller": "output/ablation_renamed/xray_controller_renamed.py"
+    },
+    "note": "F1 on renamed must be computed in a separate run with renamed inputs."
+  }
+}

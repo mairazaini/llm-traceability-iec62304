@@ -1,0 +1,8 @@
+Master ground-truth correction (requirements/ground_truth.csv)
+Rule: a pair is a valid link only if the test exercises behaviour the requirement
+describes; lexical overlap alone is insufficient. Same rule applied to all positives.
+
+DSFT-035 <-> test_measurement_tool_distance_accuracy: link_valid False -> FALSE
+DSFT-003 <-> test_error_notification_display: link_valid False -> FALSE
+
+TRUE links: 33 -> 33  (2 corrected)
